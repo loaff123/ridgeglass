@@ -1,5 +1,7 @@
 # Ridgeglass
 
+[Explore the sightline · 打开地形视线演示](https://loaff123.github.io/ridgeglass/)
+
 At 65 evenly spaced points across a 7.71 km view of Mount St. Helens, the smallest modelled clearance is **+1.00 m**. Look 41 m from the camera and it falls to **−0.82 m** under the same height error allowance. The first sampling step skipped the ridge.
 
 Ridgeglass checks one sightline over an elevation grid. Pick a camera and target, adjust the allowed height error per node, then inspect the terrain changes that would close the gap. It finds the smallest extra camera height that keeps the line at or above the modelled surface for every allowed grid. A node used twice has the same elevation both times.
