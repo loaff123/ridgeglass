@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ridgeglass · Terrain sightlines</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="./site.css">
+</head>
+<body>
+<header><div class="wrap bar">
+<div class="brand"><svg viewBox="0 0 48 36" width="44" aria-hidden="true"><path fill="currentColor" d="M0 33 16 7l5 8-4 6-1-2-8 14zm12 0L30 3l18 30h-8L30 16 20 33zm13 0 5-9 6 9Z"/></svg>Ridgeglass</div>
+<span class="eyebrow" data-en="Terrain sightlines" data-zh="地形视线分析"></span>
+<div class="tools"><button id="lang">简中</button><button id="load" data-en="Import" data-zh="导入"></button><input type="file" id="file" accept=".json" hidden>
+<button id="save" class="solid"><svg width="16" height="16" viewBox="0 0 20 20" stroke="currentColor" stroke-width="1.8" fill="none" aria-hidden="true"><path d="M10 1v12m-5-5 5 5 5-5M2 13v5h16v-5"/></svg><span data-en="Export report" data-zh="导出报告"></span></button></div>
+</div></header>
+<main class="wrap">
+<div class="heading"><div><p class="eyebrow" id="location"></p><h1 id="title"></h1></div>
+<div class="row"><label class="sr" for="case" data-en="Field example" data-zh="切换案例"></label><select id="case"></select><button id="reset" data-en="Reset" data-zh="重置"></button></div></div>
+<p id="notice" role="alert" hidden></p>
+<div class="layout"><div class="left">
+<div class="map" id="map"><canvas id="relief" aria-hidden="true"></canvas>
+<svg id="route" aria-hidden="true" width="100%" height="100%"></svg>
+<span class="north" aria-hidden="true">N<svg viewBox="0 0 18 22" width="17"><path d="M9 0 18 22 9 17 0 22Z" fill="#14382e"/></svg></span>
+<div id="scale"></div>
+</div>
+<div class="picker"><div class="pick"><button id="a"><b>A</b><span data-en="Camera" data-zh="相机"></span></button><button id="b"><b>B</b><span data-en="Target" data-zh="目标"></span></button></div>
+<span class="mono" id="position"></span></div>
+<p class="hint" data-en="Select A or B, then tap the map or use the arrow keys. Hold Shift for 10 nodes." data-zh="选择 A 或 B，然后点按地图或使用方向键。按住 Shift 每次移动 10 格。"></p>
+<details id="coords"><summary data-en="Endpoint coordinates" data-zh="端点坐标"></summary><p class="hint" data-en="Grid indices from top left (0, 0). X increases right, Y down." data-zh="网格左上角为 (0, 0)，X 向右，Y 向下。"></p><div id="points"></div></details>
+</div>
+<div class="right">
+<section class="analysis">
+<div class="line"><div id="status" role="status"></div><span class="mono" id="distance"></span></div>
+<div class="metrics">
+<div><span data-en="Nominal gap" data-zh="名义净空"></span><strong id="nominal"></strong></div>
+<div><span data-en="Worst gap" data-zh="最坏净空"></span><strong id="worst"></strong></div>
+<div><span data-en="Camera lift" data-zh="相机需抬升"></span><strong id="lift"></strong></div>
+</div>
+<div id="verdict"></div>
+<div class="line tabs"><h2 data-en="Cross section" data-zh="沿线剖面"></h2><div class="toggle"><button id="full" data-en="Terrain" data-zh="地形"></button><button id="zoom" data-en="Critical gap" data-zh="关键净空"></button></div></div>
+<div id="plot"><svg id="profile" width="100%" height="100%" role="img"></svg></div>
+<div id="legend"></div>
+<label class="scrub"><span class="sr" data-en="Inspect position" data-zh="沿线检查位置"></span><input id="cursor" type="range" min="0" max="10000" value="0"></label>
+<div class="line"><span class="mono" id="probe"></span><button class="link" id="jump" data-en="Go to minimum" data-zh="跳到最低点"></button></div>
+</section>
+<section class="settings">
+<div class="line"><h2 data-en="Field settings" data-zh="分析参数"></h2><label class="curve"><input id="curve" type="checkbox"><span data-en="Earth curvature" data-zh="地球曲率"></span></label></div>
+<div id="inputs"></div>
+<div class="line actions"><span data-en="Offsets above the surface, in metres." data-zh="高度相对地表，单位为米。"></span><button id="raise" data-en="Apply lift" data-zh="应用抬升"></button></div>
+</section>
+</div></div>
+<section class="audit">
+<div class="line"><h2 data-en="Where sampling can fail" data-zh="采样为何会漏判"></h2><span class="mono" id="pieces"></span></div>
+<p id="compare"></p><p id="contact"></p>
+<details id="evidence"><summary data-en="Inspect the worst terrain" data-zh="检查最坏地形"></summary>
+<p data-en="One possible grid reaches the minimum. Change only these nodes by the offsets shown. The camera and target follow the same ground. The dashed envelope in the gap view may use a different terrain at every position." data-zh="以下调整可重现全程最小值。只修改表中节点，端点随地面一起变化。净空图中的虚线包络在各处可能对应不同的地形。"></p>
+<div id="changes"></div><button id="replay" data-en="Replay these offsets" data-zh="回放这些高程变化"></button><span id="played" role="status"></span>
+</details>
+</section>
+<footer><p data-en="A bare-earth model for exploring views. Node error is a scenario you choose. Trees, buildings, refraction and field conditions are outside the model. Display precision describes the calculation only." data-zh="仅用于研究地形视线。节点误差是自选假设。未计入树木、建筑、折射及现场变化。显示位数仅表示计算精度。"></p>
+<p><span data-en="Example terrain" data-zh="示例地形"></span> · <a href="https://data.usgs.gov/datacatalog/data/USGS%3A35f9c4d4-b113-4c8d-8691-47c428c29a5b">USGS 3DEP</a> · 40 m · NAD83 / UTM 10N · <a href="./LICENSE" data-en="Licence" data-zh="许可"></a></p>
+</footer>
+</main>
+<script type="module" src="./app.mjs"></script>
+</body></html>
