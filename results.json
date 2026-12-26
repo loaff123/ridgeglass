@@ -1,0 +1,85 @@
+{
+  "node": "v24.22.3",
+  "arch": "x64",
+  "os": "linux",
+  "seed": 425731,
+  "n": 243,
+  "blocked": 183,
+  "uniform64": {
+    "falseClear": 2,
+    "missesOver10cm": 118,
+    "maxOptimism": 45.99695528594742,
+    "liftUnderByOver10cm": 133
+  },
+  "uniform512": {
+    "falseClear": 0,
+    "missesOver10cm": 72,
+    "maxOptimism": 2.5518164454597354,
+    "liftUnderByOver10cm": 93
+  },
+  "paddingFalseAlarms": 20,
+  "timings": {
+    "continuous": {
+      "medianMs": 1.545037000000093,
+      "p95Ms": 7.52206799999999,
+      "maxMs": 82.84107100000006
+    },
+    "uniform64": {
+      "medianMs": 0.5654179999999087,
+      "p95Ms": 1.8412909999999556,
+      "maxMs": 28.985199999999963
+    },
+    "uniform512": {
+      "medianMs": 1.3610760000000255,
+      "p95Ms": 3.2852790000001733,
+      "maxMs": 13.30245100000002
+    },
+    "chordCheck": {
+      "medianMs": 0.13229100000000926,
+      "p95Ms": 1.1088040000000206,
+      "maxMs": 3.227961999999991
+    }
+  },
+  "stress": {
+    "ms": 52.52731800000015,
+    "cells": 1020,
+    "visits": 1079,
+    "toleranceMetres": 0.000001
+  },
+  "failures": [
+    {
+      "key": "low",
+      "i": 0,
+      "a": [
+        132,
+        18
+      ],
+      "b": [
+        175,
+        206
+      ],
+      "camera": 1.7,
+      "target": 1,
+      "error": 2,
+      "computed": -0.816731091944888,
+      "sampled": 1
+    },
+    {
+      "key": "low",
+      "i": 126,
+      "a": [
+        52.273004666669294,
+        208.76588159333915
+      ],
+      "b": [
+        143.74948594742455,
+        248.24490458378568
+      ],
+      "camera": 6.513003307860345,
+      "target": 2.6632321029901505,
+      "error": 1.9892900486011058,
+      "computed": -0.6121785883697065,
+      "sampled": 0.10967477366429534
+    }
+  ]
+}
